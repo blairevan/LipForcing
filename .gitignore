@@ -196,3 +196,7 @@ outputs/
 *.vscode/
 # run debug artifacts
 logs/
+
+# local internal notes and temporary frame buffers
+docs/colab-deployment-test-plan.md
+work_tmp/

@@ -31,6 +31,7 @@ checkpoints/
 ├── Wan2.1_VAE.pth              # 支持 .pth 或 .safetensors
 ├── wav2vec2-base-960h/         # HuggingFace Wav2Vec2 权重目录
 ├── buffalo_l/                  # 含 det_10g.onnx 与 2d106det.onnx
+├── mask.png                    # LatentSync 口部区域掩码
 └── text_emb_default.pt         # 预计算的 "a person talking" [1, 512, 4096] 文本嵌入
 ```
 
@@ -84,3 +85,4 @@ ruff check lipforcing/lowvram scripts/inference/inference_lowvram.py tests/test_
 | 修订时间 | 修订摘要 |
 | --- | --- |
 | 2026-11-28 15:25:00 +08:00 | 初版创建：新增面向 12 GB 显存 / 16 GB 内存环境的混合量化流式推理架构、命令行用法与客观画质基准说明。 |
+| 2026-11-28 16:34:00 +08:00 | 补充 `checkpoints/mask.png` 与 `Wan2.1_VAE.safetensors` 自动探测说明。 |

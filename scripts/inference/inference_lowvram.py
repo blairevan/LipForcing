@@ -344,7 +344,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--wav2vec-dir", default=os.environ.get("LIPFORCING_WAV2VEC_DIR", w2v_def))
     onnx_def = str(ckpt_root / "buffalo_l")
     p.add_argument("--onnx-face-dir", default=os.environ.get("LIPFORCING_ONNX_FACE_DIR", onnx_def))
-    default_mask = str(REPO_ROOT / "OmniAvatar" / "utils" / "latentsync" / "mask.png")
+    ckpt_mask = ckpt_root / "mask.png"
+    repo_mask = REPO_ROOT / "OmniAvatar" / "utils" / "latentsync" / "mask.png"
+    default_mask = str(ckpt_mask if ckpt_mask.exists() else repo_mask)
     p.add_argument("--mask-png", default=os.environ.get("LIPFORCING_MASK_PNG", default_mask))
     p.add_argument("--text-emb", default=os.environ.get("LIPFORCING_TEXT_EMB", str(ckpt_root / "text_emb_default.pt")))
     p.add_argument("--work-dir", default=os.environ.get("LIPFORCING_WORK_DIR", str(REPO_ROOT / "work_tmp")))
